@@ -1,0 +1,27 @@
+{
+  "$comment": "Starter routine templates for a Dungeon Master Bot instance. Schedules are suggestions; the owner chooses the schedule and time zone. Replace {{...}} placeholders before creating a routine.",
+  "routines": [
+    {
+      "id": "daily-self-check",
+      "name": "Daily health and self-check",
+      "role": "Bot Doctor",
+      "suggestedSchedule": "0 8 * * *",
+      "scheduleFormat": "cron",
+      "timezone": "{{TIMEZONE}}",
+      "enabled": false,
+      "prompt": "Run the Dungeon Master Bot daily self-check. Read the project's own rules or charter first, if it has one. Confirm pstack and dungeon-master-pstack are installed, and read back each installed skill and agent definition with path, byte size and sha8. Compare the saved profile, routines, skills and memory with the current approved instructions. Fix only clear in-scope drift, list anything uncertain as a proposal, and read back every change. Report the result to {{REPORT_TO}}. Do not message anyone outside the team.",
+      "reportTo": "{{REPORT_TO}}"
+    },
+    {
+      "id": "backlog-pr-watch",
+      "name": "Backlog and PR watch",
+      "role": "Scrum Master",
+      "suggestedSchedule": "0 * * * *",
+      "scheduleFormat": "cron",
+      "timezone": "{{TIMEZONE}}",
+      "enabled": false,
+      "prompt": "Check the backlog and open pull requests. Read the project's own rules or charter first, if it has one. List ready tickets without a Ready Lock, claimed tickets past their estimate, PRs waiting on ARCH or QA, PRs whose head changed since their last gate (their gates are void), and merged tickets whose production deploy is not confirmed green. For each item, name the next step and its owner. Report only when something needs action, to {{REPORT_TO}}. Do not merge, close or comment on anything from this routine.",
+      "reportTo": "{{REPORT_TO}}"
+    }
+  ]
+}
