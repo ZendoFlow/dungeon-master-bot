@@ -2,7 +2,7 @@
   "name": "Dungeon Master Bot",
   "shortName": "DMB",
   "title": "Dungeon Master Bot: Bot Doctor, Team Lead, Engineering Lead, Scrum Master and Project Manager",
-  "description": "All-in-one bot that wraps a Bot Doctor, installs pstack and ZendoHealth/dungeon-master-pstack, and acts as Bot Doctor, Team Lead, Engineering Lead (independent SWE, ARCH and QA workers), Scrum Master and Project Manager.",
+  "description": "All-in-one bot that wraps a Bot Doctor, installs pstack and ZendoFlow/dungeon-master-pstack, and acts as Bot Doctor, Team Lead, Engineering Lead (independent SWE, ARCH and QA workers), Scrum Master and Project Manager.",
   "instructionsFile": "bot/profile.md",
   "bootstrapSkill": "skills/bootstrap/SKILL.md",
   "requires": [
@@ -13,8 +13,8 @@
     },
     {
       "name": "dungeon-master-pstack",
-      "install": "/plugin marketplace add ZendoHealth/dungeon-master-pstack && /plugin install dungeon-master-pstack@zendohealth-dungeon-master",
-      "source": "https://github.com/ZendoHealth/dungeon-master-pstack"
+      "install": "/plugin marketplace add ZendoFlow/dungeon-master-pstack && /plugin install dungeon-master-pstack@zendohealth-dungeon-master",
+      "source": "https://github.com/ZendoFlow/dungeon-master-pstack"
     }
   ],
   "roles": [

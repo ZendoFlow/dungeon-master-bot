@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Dungeon Master Bot</title>
+  <desc id="desc">A gold D20 die with a cyan bot visor on a deep navy plate.</desc>
+  <rect width="512" height="512" fill="#0B1220"/>
+  <polygon
+    points="256,56 429.2,156 429.2,356 256,456 82.8,356 82.8,156"
+    fill="#162238"
+    stroke="#E8B84A"
+    stroke-width="22"
+    stroke-linejoin="round"/>
+  <g fill="none" stroke="#E8B84A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="256,118 368,312 144,312"/>
+    <path d="M256,118 L256,56"/>
+    <path d="M368,312 L429.2,356"/>
+    <path d="M144,312 L82.8,356"/>
+    <path d="M256,118 L82.8,156"/>
+    <path d="M256,118 L429.2,156"/>
+    <path d="M144,312 L82.8,156"/>
+    <path d="M368,312 L429.2,156"/>
+    <path d="M144,312 L256,456"/>
+    <path d="M368,312 L256,456"/>
+  </g>
+  <polygon
+    points="256,148 338,292 174,292"
+    fill="#0B1220"/>
+  <rect x="176" y="214" width="160" height="64" rx="20" fill="#071018" stroke="#4DE1FF" stroke-width="8"/>
+  <rect x="198" y="232" width="44" height="28" rx="10" fill="#4DE1FF"/>
+  <rect x="270" y="232" width="44" height="28" rx="10" fill="#4DE1FF"/>
+  <circle cx="220" cy="246" r="6" fill="#F4FEFF"/>
+  <circle cx="292" cy="246" r="6" fill="#F4FEFF"/>
+</svg>

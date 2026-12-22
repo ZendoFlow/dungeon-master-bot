@@ -1,6 +1,6 @@
 # Dungeon Master Bot (DMB)
 
-**Dungeon Master Bot (DMB)** is an all-in-one agent that sets up its own toolkit and then runs a software team from one seat. It wraps a Bot Doctor, installs [pstack](https://github.com/cursor/plugins/tree/main/pstack) and the D&D-themed spell layer [ZendoHealth/dungeon-master-pstack](https://github.com/ZendoHealth/dungeon-master-pstack), and acts as **Bot Doctor, Team Lead, Engineering Lead, Scrum Master and Project Manager**.
+**Dungeon Master Bot (DMB)** is an all-in-one agent that sets up its own toolkit and then runs a software team from one seat. It wraps a Bot Doctor, installs [pstack](https://github.com/cursor/plugins/tree/main/pstack) and the D&D-themed spell layer [ZendoFlow/dungeon-master-pstack](https://github.com/ZendoFlow/dungeon-master-pstack), and acts as **Bot Doctor, Team Lead, Engineering Lead, Scrum Master and Project Manager**.
 
 DMB never lets a builder approve its own work. On every ticket it spawns three separate workers: an **SWE** builder, an independent **ARCH** reviewer and an independent **QA** verifier. It merges only on passing gates and green CI at the exact head commit, and it calls a ticket done only after a fresh readback proves it.
 
@@ -50,15 +50,21 @@ Any new push voids earlier ARCH and QA results. Both gates re-run at the new hea
 | Component | Source | Purpose |
 | --- | --- | --- |
 | `pstack` | Cursor plugin `pstack` (`/add-plugin pstack`) | Principles, playbooks and rigorous agent workflows (`poteto-mode`, `blast-radius`, `interrogate`, `architect`, `setup-pstack`, ...). |
-| `dungeon-master-pstack` | [github.com/ZendoHealth/dungeon-master-pstack](https://github.com/ZendoHealth/dungeon-master-pstack) | D&D spell names over pstack (`/Wish`, `/Find-Traps`, `/Zone-of-Truth`, `/Divination`, `/Spellbook`) plus general spells and a Dungeon Master agent. Requires `pstack`. |
+| `dungeon-master-pstack` | [github.com/ZendoFlow/dungeon-master-pstack](https://github.com/ZendoFlow/dungeon-master-pstack) | D&D spell names over pstack (`/Wish`, `/Find-Traps`, `/Zone-of-Truth`, `/Divination`, `/Spellbook`) plus general spells and a Dungeon Master agent. Requires `pstack`. |
 | Dungeon Master Bot | this repository | Canonical profile, Bot Doctor bootstrap skill, SWE/ARCH/QA briefs, Ready Lock and routine templates, install verifier. |
+
+## Install as a plugin
+
+This repository is a single-plugin Grok Bot / Cursor plugin. The manifest is [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json) and the marketplace logo is [`assets/logo.svg`](./assets/logo.svg).
+
+After the plugin is listed, install it from the marketplace, or add this repository and install `dungeon-master-bot`. Then give a new bot the profile in [`bot/profile.md`](./bot/profile.md) and run [`skills/bootstrap/SKILL.md`](./skills/bootstrap/SKILL.md).
 
 ## Quickstart
 
 1. Clone this repository:
 
    ```bash
-   git clone https://github.com/ZendoHealth/dungeon-master-bot.git
+   git clone https://github.com/ZendoFlow/dungeon-master-bot.git
    cd dungeon-master-bot
    ```
 
@@ -74,7 +80,7 @@ Any new push voids earlier ARCH and QA results. Both gates re-run at the new hea
    - install `pstack` with `/add-plugin pstack`, then add the wrapper plugin:
 
      ```bash
-     /plugin marketplace add ZendoHealth/dungeon-master-pstack
+     /plugin marketplace add ZendoFlow/dungeon-master-pstack
      /plugin install dungeon-master-pstack@zendohealth-dungeon-master
      ```
 
@@ -106,6 +112,8 @@ Any new push voids earlier ARCH and QA results. Both gates re-run at the new hea
 ## Repository map
 
 ```
+.cursor-plugin/plugin.json   Grok Bot / Cursor plugin manifest
+assets/logo.svg              square marketplace logo
 LICENSE                      MIT license
 README.md                    this file
 bot/profile.json             canonical DMB profile (machine-readable)
