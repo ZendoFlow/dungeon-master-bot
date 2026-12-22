@@ -1,0 +1,31 @@
+{
+  "name": "dungeon-master-bot",
+  "displayName": "Dungeon Master Bot",
+  "version": "0.1.0",
+  "description": "All-in-one software-team bot: Bot Doctor setup, independent SWE/ARCH/QA gates, and Ready Lock project management.",
+  "author": {
+    "name": "ZendoFlow"
+  },
+  "homepage": "https://github.com/ZendoFlow/dungeon-master-bot",
+  "repository": "https://github.com/ZendoFlow/dungeon-master-bot",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "keywords": [
+    "dungeon-master-bot",
+    "dmb",
+    "pstack",
+    "bot-doctor",
+    "engineering-lead",
+    "code-review",
+    "project-manager",
+    "dnd"
+  ],
+  "category": "developer-tools",
+  "tags": [
+    "workflow",
+    "review",
+    "planning",
+    "agents"
+  ],
+  "skills": "./skills/"
+}

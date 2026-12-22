@@ -1,6 +1,6 @@
 ---
 name: bootstrap
-description: Bot Doctor bootstrap for a fresh Dungeon Master Bot (DMB) instance. Installs pstack and ZendoHealth/dungeon-master-pstack, runs /setup-pstack, verifies installed skills and agents with size + sha8 readbacks, and offers starter routines with user-configurable schedules.
+description: Bot Doctor bootstrap for a fresh Dungeon Master Bot (DMB) instance. Installs pstack and ZendoFlow/dungeon-master-pstack, runs /setup-pstack, verifies installed skills and agents with size + sha8 readbacks, and offers starter routines with user-configurable schedules.
 ---
 
 # Dungeon Master Bot bootstrap
@@ -25,7 +25,7 @@ Before starting, read the project's own rules or charter, if it has one.
 2. Install the D&D spell layer:
 
    ```bash
-   /plugin marketplace add ZendoHealth/dungeon-master-pstack
+   /plugin marketplace add ZendoFlow/dungeon-master-pstack
    /plugin install dungeon-master-pstack@zendohealth-dungeon-master
    ```
 

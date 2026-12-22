@@ -30,6 +30,8 @@ readback() {
 required=(
   LICENSE
   README.md
+  .cursor-plugin/plugin.json
+  assets/logo.svg
   bot/profile.json
   bot/profile.md
   skills/bootstrap/SKILL.md
@@ -73,6 +75,33 @@ else
       fail=1
     fi
   done < <(find "$ROOT" -path "$ROOT/.git" -prune -o -type f -name '*.json' -print0 | sort -z)
+fi
+
+echo
+echo "Plugin logo:"
+if [ -f "$ROOT/assets/logo.svg" ]; then
+  if python3 - "$ROOT/assets/logo.svg" <<'PY'
+import sys
+import xml.etree.ElementTree as ET
+path = sys.argv[1]
+root = ET.parse(path).getroot()
+tag = root.tag.split("}")[-1]
+if tag != "svg":
+    raise SystemExit("root element is not svg")
+if root.get("viewBox") != "0 0 512 512":
+    raise SystemExit("viewBox must be 0 0 512 512")
+if root.get("width") != "512" or root.get("height") != "512":
+    raise SystemExit("width and height must be 512")
+PY
+  then
+    echo "  valid    assets/logo.svg"
+  else
+    echo "  INVALID  assets/logo.svg"
+    fail=1
+  fi
+else
+  echo "  MISSING  assets/logo.svg"
+  fail=1
 fi
 
 for dir in "$@"; do
