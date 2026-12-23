@@ -1,6 +1,8 @@
 # Ready Lock: {{TICKET_ID}} {{TITLE}}
 
-A ticket is **Ready** only when every required field below is filled. No builder starts before the Ready Lock is written and locked by the Project Manager role.
+A ticket is **Ready** only when every required field below is filled. No builder starts before the Ready Lock is written and locked by the Project Manager role, and before the owning Product Manager sets the PM Approval Gate to `APPROVED`.
+
+Product ownership: `DMP` owns the DM Products (`DMS` = `ZendoFlow/dungeon-master-pstack`, `DMB` = `ZendoFlow/dungeon-master-bot`). `PMB` owns all other ZendoFlow products. All product decisions must be approved by the owning Product Manager.
 
 | Field | Value |
 | --- | --- |
@@ -13,6 +15,8 @@ A ticket is **Ready** only when every required field below is filled. No builder
 | Risk tier | {{L0 / L1 / L2 / L3 / L4}} |
 | Locked by | {{PROJECT_MANAGER}} |
 | Locked at | {{DATE_TIME_ZONE}} |
+| Owning PM | {{DMP for DMS/DMB \| PMB for all other products}} |
+| PM Approval Gate | {{PENDING / APPROVED}} {{DATE}} {{APPROVER}} |
 
 ## Goal
 What outcome this ticket delivers, in one or two sentences, and who it is for.
@@ -47,9 +51,12 @@ Risk tier: **{{tier}}**. Reason: {{why}}
 - {{dependencies, feature flags, migrations, ordering}}
 
 ## Gates
+- Owning PM: {{DMP / PMB}}
+- PM Approval Gate: {{PENDING / APPROVED}} {{date}} {{approver}}
 - SWE head SHA: {{filled after build}}
 - ARCH: {{PASS / FAIL}} at {{head SHA}}
 - QA: {{PASS / FAIL}} at {{head SHA}}, CI {{green / failing / pending}} at {{head SHA}}
+- Owning PM product-behavior sign-off: {{PENDING / APPROVED}} {{date}} {{approver}} (required before release-ready)
 - Any new push voids every earlier gate; re-run ARCH and QA at the new head.
 
 ## Done
