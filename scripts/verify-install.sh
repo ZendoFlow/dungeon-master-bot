@@ -39,6 +39,7 @@ required=(
   briefs/arch-reviewer.md
   briefs/qa-verifier.md
   templates/ready-lock.md
+  templates/product-document.md
   templates/routines.json
   scripts/verify-install.sh
 )
@@ -75,6 +76,38 @@ else
       fail=1
     fi
   done < <(find "$ROOT" -path "$ROOT/.git" -prune -o -type f -name '*.json' -print0 | sort -z)
+
+  echo
+  echo "Profile config keys:"
+  if [ -f "$ROOT/bot/profile.json" ]; then
+    if python3 - "$ROOT/bot/profile.json" <<'PY'
+import json
+import sys
+path = sys.argv[1]
+with open(path, encoding="utf-8") as fh:
+    data = json.load(fh)
+missing = [key for key in ("productManager", "productDocument", "bootQuestions") if key not in data]
+if missing:
+    raise SystemExit("missing keys: " + ", ".join(missing))
+if not isinstance(data["productDocument"], dict):
+    raise SystemExit("productDocument must be an object")
+questions = data["bootQuestions"]
+if not isinstance(questions, list):
+    raise SystemExit("bootQuestions must be an array")
+ids = [item.get("id") for item in questions if isinstance(item, dict)]
+if ids != ["BQ1", "BQ2", "BQ3", "BQ4"]:
+    raise SystemExit("bootQuestions must be ordered BQ1-BQ4")
+PY
+    then
+      echo "  valid    bot/profile.json keys productManager, productDocument, bootQuestions"
+    else
+      echo "  INVALID  bot/profile.json missing or malformed productManager/productDocument/bootQuestions"
+      fail=1
+    fi
+  else
+    echo "  MISSING  bot/profile.json"
+    fail=1
+  fi
 fi
 
 echo
@@ -132,6 +165,26 @@ for dir in "$@"; do
     fi
   done
 done
+
+echo
+echo "PM name scrub (briefs/, templates/, bot/):"
+# Build the forbidden tokens without writing them as literals in this script.
+pm_a="$(printf 'D%s' 'MP')"
+pm_b="$(printf 'P%s' 'MB')"
+scrub_hits=0
+for dir in briefs templates bot; do
+  if [ -d "$ROOT/$dir" ]; then
+    while IFS= read -r hit; do
+      [ -n "$hit" ] || continue
+      echo "  HARDCODED  $hit"
+      scrub_hits=1
+      fail=1
+    done < <(grep -RInE "\\b(${pm_a}|${pm_b})\\b" "$ROOT/$dir" || true)
+  fi
+done
+if [ "$scrub_hits" -eq 0 ]; then
+  echo "  clean    no hardcoded internal PM bot names"
+fi
 
 echo
 if [ "$fail" -eq 0 ]; then

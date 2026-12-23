@@ -1,8 +1,8 @@
 # Ready Lock: {{TICKET_ID}} {{TITLE}}
 
-A ticket is **Ready** only when every required field below is filled. No builder starts before the Ready Lock is written and locked by the Project Manager role, and before the owning Product Manager sets the PM Approval Gate to `APPROVED`.
+A ticket is **Ready** only when every required field below is filled. No builder starts before the Ready Lock is written and locked, and before the Product Manager sets the PM Approval Gate to `APPROVED`.
 
-Product ownership: `DMP` owns the DM Products (`DMS` = `ZendoFlow/dungeon-master-pstack`, `DMB` = `ZendoFlow/dungeon-master-bot`). `PMB` owns all other ZendoFlow products. All product decisions must be approved by the owning Product Manager.
+The Product Manager is the Dungeon Master Bot in its PM role by default, or the configured dedicated PM bot override when set. Product decisions are approved by that PM. SWE, ARCH and QA compare the work against this lock **and** the Living Product Document.
 
 | Field | Value |
 | --- | --- |
@@ -13,10 +13,11 @@ Product ownership: `DMP` owns the DM Products (`DMS` = `ZendoFlow/dungeon-master
 | Priority | {{P0 / P1 / P2 / P3}} |
 | Size (story points) | {{SIZE}} |
 | Risk tier | {{L0 / L1 / L2 / L3 / L4}} |
-| Locked by | {{PROJECT_MANAGER}} |
+| Locked by | {{LOCK_AUTHOR}} |
 | Locked at | {{DATE_TIME_ZONE}} |
-| Owning PM | {{DMP for DMS/DMB \| PMB for all other products}} |
+| Product Manager | {{Dungeon Master Bot PM role \| configured PM bot override}} |
 | PM Approval Gate | {{PENDING / APPROVED}} {{DATE}} {{APPROVER}} |
+| Product Document | {{DOCUMENT_ID_OR_URL}} version {{VERSION}} last-edited {{TIMESTAMP}} checked {{CHECKED_AT}} |
 
 ## Goal
 What outcome this ticket delivers, in one or two sentences, and who it is for.
@@ -51,12 +52,13 @@ Risk tier: **{{tier}}**. Reason: {{why}}
 - {{dependencies, feature flags, migrations, ordering}}
 
 ## Gates
-- Owning PM: {{DMP / PMB}}
+- Product Manager: {{Dungeon Master Bot PM role / configured PM bot override}}
 - PM Approval Gate: {{PENDING / APPROVED}} {{date}} {{approver}}
+- Product Document checked: {{id or URL}} {{version or last-edited timestamp}}
 - SWE head SHA: {{filled after build}}
 - ARCH: {{PASS / FAIL}} at {{head SHA}}
 - QA: {{PASS / FAIL}} at {{head SHA}}, CI {{green / failing / pending}} at {{head SHA}}
-- Owning PM product-behavior sign-off: {{PENDING / APPROVED}} {{date}} {{approver}} (required before release-ready)
+- PM product-behavior sign-off: {{PENDING / APPROVED}} {{date}} {{approver}} (required before release-ready)
 - Any new push voids every earlier gate; re-run ARCH and QA at the new head.
 
 ## Done
