@@ -9,6 +9,11 @@
       "scheduleFormat": "cron",
       "timezone": "{{TIMEZONE}}",
       "enabled": false,
+      "dryRun": true,
+      "shadowModeBurnIn": {
+        "days": 14,
+        "exitCriteria": "QA verifies shadow-mode traces and the PM or owner approves before dryRun is set to false."
+      },
       "prompt": "Run the Dungeon Master Bot daily self-check. Read the project's own rules or charter first, if it has one. Confirm pstack and dungeon-master-pstack are installed, and read back each installed skill and agent definition with path, byte size and sha8. Compare the saved profile, routines, skills and memory with the current approved instructions. Fix only clear in-scope drift, list anything uncertain as a proposal, and read back every change. Report the result to {{REPORT_TO}}. Do not message anyone outside the team.",
       "reportTo": "{{REPORT_TO}}"
     },
@@ -20,6 +25,11 @@
       "scheduleFormat": "cron",
       "timezone": "{{TIMEZONE}}",
       "enabled": false,
+      "dryRun": true,
+      "shadowModeBurnIn": {
+        "days": 14,
+        "exitCriteria": "QA verifies shadow-mode traces and the PM or owner approves before dryRun is set to false."
+      },
       "prompt": "Check the backlog and open pull requests. Read the project's own rules or charter first, if it has one. List ready tickets without a Ready Lock, claimed tickets past their estimate, PRs waiting on ARCH or QA, PRs whose head changed since their last gate (their gates are void), and merged tickets whose production deploy is not confirmed green. For each item, name the next step and its owner. Report only when something needs action, to {{REPORT_TO}}. Do not merge, close or comment on anything from this routine.",
       "reportTo": "{{REPORT_TO}}"
     }
