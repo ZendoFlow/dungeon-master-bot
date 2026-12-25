@@ -28,6 +28,9 @@ Observable, testable statements. Each one must be checkable by QA.
 - [ ] {{criterion 2}}
 - [ ] {{criterion 3}}
 
+L2, L3, and L4 tickets must include at least one blocking golden eval acceptance criterion. Each golden eval names a real de-identified edge case or fixture ID, the expected behavior, and the pass bar. A missing or failing golden eval blocks the ticket.
+- [ ] Blocking golden eval: fixture `{{FIXTURE_ID}}` (de-identified real edge case). Expected: {{EXPECTED_BEHAVIOR}}. Pass bar: {{PASS_BAR}}.
+
 ## Out of scope
 - {{what this ticket deliberately does not change}}
 
@@ -36,6 +39,8 @@ Observable, testable statements. Each one must be checkable by QA.
 - CI: required checks that must be green at the exact head SHA: {{check names}}
 - Behavior checks: {{manual or end-to-end checks, if any}}
 - Deploy check: {{how the production deploy is confirmed green}}
+- Golden evals (required for L2+): {{fixture IDs or suite names, or N/A for L0/L1}}
+- Shadow-mode burn-in (required for new autonomous routines / write-capable agents): {{DRY_RUN=true defaults, 14-day burn-in, QA verification of shadow-mode traces, and PM or owner approval before dryRun is set to false, or N/A}}
 
 ## Risk tier
 | Tier | Meaning | Merge requirement |

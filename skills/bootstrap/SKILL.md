@@ -86,6 +86,14 @@ Continue with install, setup and verify (steps 1–3). Ask BQ4 in step 4.
 5. Confirm the Dungeon Master agent definition from `dungeon-master-pstack` is present, if the environment loads plugin agents.
 6. Anything missing is reported as missing, with the command tried and its output. Never report an install as done without the readback.
 
+## 3b. Connector allowlists and spend ceilings (optional pre-launch check)
+This step is optional. It does not block bootstrap. Run it after step 3 and before step 4 when the owner wants a pre-launch check. Skip it if the owner declines.
+
+1. List connected MCP servers and other external tools. Do not print secrets, tokens, or credential values.
+2. Check that each connected tool defaults to a read-only allowlist. Enabling writes requires a Ready Lock and a PM or owner gate.
+3. Check that a hard spend ceiling is configured per project or client before any unattended routine runs.
+4. Record the allowlist status and the spend-ceiling status for the step 5 report. If a check cannot run, record that as open, with evidence. Continue bootstrap either way.
+
 ## 4. BQ4 and starter routines
 BQ4 reuses this routine step. Ask it only if BQ4 is unanswered.
 
@@ -106,6 +114,7 @@ Report to the owner:
 - Living Product Document path or id, with readback (created or already present);
 - `productManager` value (`self` or the dedicated PM bot override);
 - routines created, with their schedules, or "none, awaiting schedule";
+- connector allowlist and spend-ceiling status from step 3b, or "skipped, optional check not run";
 - anything left open, with evidence.
 
 Save the report where the owner keeps setup records. The bootstrap is complete only when every installed item has a readback.

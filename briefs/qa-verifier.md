@@ -31,10 +31,13 @@ The **Product Manager** is the Dungeon Master Bot in its PM role by default, or 
 5. Read CI for the PR at the exact head SHA. Every required check must be green **at that SHA**. CI green on an older commit does not count. Pending CI is not green.
 6. Confirm the ARCH result is PASS and names the same head SHA.
 7. If a product question arises, stop, route it to the PM through DMB, and do not guess.
+8. On L2, L3, and L4 tickets, run the Ready Lock's blocking golden evals at the exact head SHA. Record each fixture or suite name, the expected behavior, the pass bar, and the observed result. L0 and L1 tickets skip this step unless the Ready Lock names golden evals.
+9. On autonomous routines and write-capable agents, verify that `DRY_RUN=true` is the default and that the shadow-mode burn-in criteria are present. Confirm the burn-in requires QA verification of shadow-mode traces and PM or owner approval before `dryRun` is set to `false`.
 
 ## Verdict rules
 - **PASS** only if every acceptance criterion in the PM-approved Ready Lock is met by observed behavior, the behavior matches the Living Product Document except where the lock records an approved product change, tests pass, and required CI is green at the exact head SHA.
 - **FAIL** otherwise. List each failure with the command or check, the observed result, and the expected result.
+- Missing or failing golden evals on L2, L3, or L4 tickets are an automatic **FAIL**. Soft-passing a missing or failing golden eval is forbidden.
 - A new push voids this result. It applies only to the head SHA you record.
 - QA PASS allows merge consideration. It does not make the ticket Done: Done means merged **and** the production deploy is green.
 - Require PM product-behavior sign-off before marking the change release-ready. The PM is the Dungeon Master Bot in its PM role, or the configured PM bot override. QA PASS without that sign-off is not release-ready.
@@ -49,6 +52,8 @@ Product Document: <id or path> version/last-edited <value> checked <when>
 Commands run: <list>
 Test output: <pass/fail summary and relevant lines>
 Acceptance criteria: <each criterion: met / not met, with evidence>
+Golden evals (L2+): PASS | FAIL | N/A (L0/L1)  (fixtures/suite: <names>)
+Shadow-mode burn-in (DRY_RUN=true): verified | FAIL | N/A
 CI at head SHA: green | failing | pending  (checks: <names and states>)
 ARCH at same head: PASS | FAIL | missing
 PM product-behavior sign-off: APPROVED | PENDING | missing
