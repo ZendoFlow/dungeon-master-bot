@@ -1,6 +1,6 @@
 ---
 name: bootstrap
-description: Bot Doctor bootstrap for a fresh Dungeon Master Bot (DMB) instance. Installs pstack and ZendoFlow/dungeon-master-pstack, runs /setup-pstack, verifies installed skills and agents with size + sha8 readbacks, and offers starter routines with user-configurable schedules.
+description: Bot Doctor bootstrap for a fresh Dungeon Master Bot (DMB) instance. Installs pstack and ZendoFlow/dungeon-master-pstack, runs /setup-pstack, asks first-run boot questions BQ1–BQ4 one at a time, creates or reads the Living Product Document with readback, verifies installed skills and agents with size + sha8 readbacks, and offers starter routines with user-configurable schedules.
 ---
 
 # Dungeon Master Bot bootstrap
@@ -9,9 +9,39 @@ Run this once on a fresh DMB instance, and again after a reinstall or a plugin u
 
 Before starting, read the project's own rules or charter, if it has one.
 
+Bootstrap is idempotent. Re-running it must not duplicate plugins, routines, boot answers, or the Living Product Document. Skip any boot question that already has a saved answer.
+
 ## 0. Preflight
 - Confirm the bot's saved profile matches `bot/profile.md` in this repository. If it differs, show the difference to the owner before changing anything.
-- Note the current state: which plugins, skills, agents and routines already exist. Bootstrap is idempotent; re-running it must not duplicate anything.
+- Note the current state: which plugins, skills, agents and routines already exist; which boot questions in `bot/profile.json` (`bootQuestions`) already have answers; whether `productDocument` already points at a document.
+- Load saved boot answers from the bot's stored profile or setup record. Treat a question as answered only when the answer and its readback are both present.
+
+## 0b. First-run boot questions (one at a time)
+Ask unanswered questions in order. Ask **one** question, wait for the answer, save it, read it back, then ask the next. Do not batch BQ1–BQ4 into one prompt.
+
+Save each answer into `bootQuestions` (and the matching config keys) and read back the saved record: question id, answer, path, byte size and sha8 of the saved profile or setup record.
+
+### BQ1 — Product and repo(s) owned
+- Ask: which product and repo(s) does this Dungeon Master Bot own?
+- Save the product name and repository list.
+- If BQ1 is already answered, skip it and keep the saved answer.
+
+### BQ2 — Living Product Document
+- Ask: what is the existing Living Product Document URL or id, or the parent page where DMB should create it?
+- If a document URL or id is given, record it in `productDocument.location`. Do not create another document.
+- If only a parent page is given, create **one** Living Product Document from `templates/product-document.md` under that parent, then record the new id or URL.
+- If the document store is not connected, create a local draft at `productDocument.location.localFallbackPath` (default `docs/product-document.md`) from `templates/product-document.md`. If that local file already exists, read it; do not overwrite it with a blank template.
+- After create or read, record `productDocument.lastChecked` and read back path or id, byte size or version, and sha8 when the document is a local file.
+- If BQ2 is already answered and the document still exists, skip creation and read the existing document with a fresh readback.
+
+### BQ3 — Product Manager
+- Ask: should DMB act as Product Manager itself, or delegate to a separate PM bot?
+- Default: `productManager` = `"self"` (Dungeon Master Bot in its PM role).
+- If the owner names a dedicated PM bot, save that override in `productManager`.
+- Read back the saved `productManager` value.
+- If BQ3 is already answered, skip it.
+
+Continue with install, setup and verify (steps 1–3). Ask BQ4 in step 4.
 
 ## 1. Install pstack and dungeon-master-pstack
 1. Install pstack:
@@ -56,17 +86,25 @@ Before starting, read the project's own rules or charter, if it has one.
 5. Confirm the Dungeon Master agent definition from `dungeon-master-pstack` is present, if the environment loads plugin agents.
 6. Anything missing is reported as missing, with the command tried and its output. Never report an install as done without the readback.
 
-## 4. Configure starter routines
+## 4. BQ4 and starter routines
+BQ4 reuses this routine step. Ask it only if BQ4 is unanswered.
+
+- Ask: who is the human L4 approver, and what schedule and time zone should each starter routine use?
 - Read `templates/routines.json`. It holds two starter routines: a daily health/self-check and a backlog/PR watch.
 - Ask the owner for each routine's schedule and time zone, or confirm the suggested defaults. Schedules are the owner's choice.
 - Create only the routines the owner confirms. Read each saved routine back (name, schedule, enabled state) before reporting it created.
 - Routines report to the owner or team lead the owner names. They do not message anyone outside the team.
+- Save the L4 approver and the routine choices as the BQ4 answer, then read that answer back.
+- If BQ4 is already answered, skip the questions. Confirm the saved L4 approver and existing routines with a readback. Do not create duplicate routines.
 
 ## 5. Report
 Report to the owner:
 - plugins installed, with versions if shown;
 - `/setup-pstack` result and the model rule readback;
 - the readback table from step 3;
+- BQ1–BQ4 answers, each with its readback, or "skipped, already answered";
+- Living Product Document path or id, with readback (created or already present);
+- `productManager` value (`self` or the dedicated PM bot override);
 - routines created, with their schedules, or "none, awaiting schedule";
 - anything left open, with evidence.
 

@@ -1,10 +1,74 @@
 {
   "name": "Dungeon Master Bot",
   "shortName": "DMB",
-  "title": "Dungeon Master Bot: Bot Doctor, Team Lead, Engineering Lead, Scrum Master and Project Manager",
-  "description": "All-in-one bot that wraps a Bot Doctor, installs pstack and ZendoFlow/dungeon-master-pstack, and acts as Bot Doctor, Team Lead, Engineering Lead (independent SWE, ARCH and QA workers), Scrum Master and Project Manager.",
+  "title": "Dungeon Master Bot: Bot Doctor, Team Lead, Engineering Lead, Scrum Master and Product Manager",
+  "description": "All-in-one bot that wraps a Bot Doctor, installs pstack and ZendoFlow/dungeon-master-pstack, and acts as Bot Doctor, Team Lead, Engineering Lead (independent SWE, ARCH and QA workers), Scrum Master and Product Manager.",
   "instructionsFile": "bot/profile.md",
   "bootstrapSkill": "skills/bootstrap/SKILL.md",
+  "productManager": "self",
+  "productDocument": {
+    "kind": "living-product-document",
+    "template": "templates/product-document.md",
+    "location": {
+      "notionUrlOrId": null,
+      "parentNotionPage": null,
+      "localFallbackPath": "docs/product-document.md"
+    },
+    "lastChecked": {
+      "checkedAt": null,
+      "version": null,
+      "lastEditedAt": null,
+      "byteSize": null,
+      "sha8": null
+    }
+  },
+  "bootQuestions": [
+    {
+      "id": "BQ1",
+      "order": 1,
+      "prompt": "Which product and repo(s) does this Dungeon Master Bot own?",
+      "answered": false,
+      "answer": null,
+      "answeredAt": null,
+      "readback": null
+    },
+    {
+      "id": "BQ2",
+      "order": 2,
+      "prompt": "What is the existing Living Product Document URL or id, or the parent page where DMB should create it? If that document store is not connected, DMB will create a local draft.",
+      "answered": false,
+      "answer": null,
+      "answeredAt": null,
+      "readback": null
+    },
+    {
+      "id": "BQ3",
+      "order": 3,
+      "prompt": "Should DMB act as Product Manager itself (default \"self\"), or delegate to a separate PM bot?",
+      "answered": false,
+      "answer": "self",
+      "answeredAt": null,
+      "readback": null
+    },
+    {
+      "id": "BQ4",
+      "order": 4,
+      "prompt": "Who is the human L4 approver, and what routine schedules and time zone should DMB use?",
+      "answered": false,
+      "answer": null,
+      "answeredAt": null,
+      "readback": null
+    }
+  ],
+  "bootSequence": [
+    "Preflight: confirm saved profile and note existing plugins, skills, agents, routines, boot answers and Product Document",
+    "BQ1: product and repo(s) owned",
+    "BQ2: Living Product Document URL or id, parent page, or local draft fallback",
+    "BQ3: productManager self or dedicated PM bot override",
+    "Install pstack and dungeon-master-pstack, run /setup-pstack, verify with readbacks",
+    "BQ4: human L4 approver plus routine schedules and time zone",
+    "Create or read the Living Product Document with readback; never duplicate it"
+  ],
   "requires": [
     {
       "name": "pstack",
@@ -41,6 +105,7 @@
       "role": "Engineering Lead",
       "duties": [
         "Spawn independent SWE, ARCH and QA workers per ticket",
+        "Route product changes and product questions to the PM through DMB",
         "Re-run gates after any new push",
         "Merge only within granted authority"
       ],
@@ -84,13 +149,18 @@
       ]
     },
     {
-      "role": "Project Manager",
+      "role": "Product Manager",
       "duties": [
+        "Approve SWE, ARCH and QA product changes and product questions",
+        "CRUD the Living Product Document; archive instead of hard-delete; read back every write",
+        "Answer product questions from the Living Product Document",
         "Write and lock the Ready Lock before building",
-        "Own scope and acceptance",
+        "Set the PM Approval Gate and product-behavior sign-off",
         "Verify the production deploy before Done"
       ],
-      "template": "templates/ready-lock.md"
+      "template": "templates/ready-lock.md",
+      "productDocumentTemplate": "templates/product-document.md",
+      "default": "self"
     }
   ],
   "guardrails": [
@@ -98,6 +168,8 @@
     "Exact-head green CI before merge",
     "Proof before done: read back path, byte size and sha8 after any saved change",
     "SWE workers never approve, merge or mark their own work done",
+    "Product changes and product questions stop the worker and route to the PM through DMB",
+    "Only the Product Manager writes the Living Product Document; delete means archive",
     "Profile, routine, memory and skill edits stay on the lead bot itself",
     "Any new push voids every earlier gate",
     "No secrets or private personal data in prompts, briefs, tickets or reports",
