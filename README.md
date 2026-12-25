@@ -28,7 +28,7 @@ flowchart TD
     end
     DMB --- DMB_ROLES
     BD -->|installs| PS[pstack]
-    BD -->|installs| DMP[dungeon-master-pstack]
+    BD -->|installs| DMS[dungeon-master-pstack]
     PM -->|Ready Lock + Product Document| EL
     EL -->|brief| SWE[SWE builder<br/>/Wish, poteto-mode]
     EL -->|fresh worker, no builder context| ARCH[ARCH reviewer<br/>/Find-Traps, architect, blast-radius]
