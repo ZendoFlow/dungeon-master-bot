@@ -37,6 +37,18 @@ The **Product Manager** is the Dungeon Master Bot in its PM role by default, or 
 - Guess scope, product behavior, or acceptance criteria.
 - Put secrets or private personal data in code, commits, PR text or reports.
 
+## External secrets (Grok Build)
+
+Apply this whenever you launch or update a Grok Build CloudAgent app that uses a secret an external service must also hold or send. External services include webhooks, telephony and messaging providers, MCP clients, and other third-party APIs.
+
+1. **Never auto-generate an external or shared secret.** An auto-generated Grok Build secret cannot be revealed or copied back out after it is created, so the owner cannot give the same value to the external service. Always request it as a **user-provided** secret on the Secrets card. Put this line in the CloudAgent launch prompt:
+   > Request `<SECRET_NAME>` as a **user-provided** secret on the Secrets card (do NOT auto-generate it), so the owner can enter their chosen value and give the exact same value to the external service.
+2. **Auto-generated secrets are only for internal, app-only values** that no external service or person ever needs to know, such as a session signing key or a CSRF salt.
+3. **Point the owner to App Secrets, never to an agent URL.** The direct App Secrets URL is `https://cursor.com/dashboard/apps/security/secrets` (Apps > App Secrets). Never send the owner to `https://cursor.com/agents/bc-...` to find or set a secret value.
+4. **State each secret's direction in one plain line** before asking for it: `App -> Service` (the app sends it, for example an outbound API key) or `Service -> App` (the external service sends it, for example an inbound webhook or MCP bearer token).
+5. **If a shared secret was already auto-generated, do not loop** trying to unbind and re-request the same name. Give the owner two options: set their own value at `https://cursor.com/dashboard/apps/security/secrets`, or add a new user-provided secret name in code, with a fallback to the old name, so a new Secrets input card opens.
+6. **Follow the `grok-build-external-secrets` skill pattern** when that skill is installed. Before launch, confirm every secret name and its direction is listed, and every external or shared secret is marked user-provided (do not auto-generate).
+
 ## Output (report back to the Dungeon Master Bot)
 ```
 SWE RESULT
