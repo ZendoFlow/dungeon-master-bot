@@ -97,6 +97,9 @@ if not isinstance(questions, list):
 ids = [item.get("id") for item in questions if isinstance(item, dict)]
 if ids != ["BQ1", "BQ2", "BQ3", "BQ4"]:
     raise SystemExit("bootQuestions must be ordered BQ1-BQ4")
+for item in questions:
+    if isinstance(item, dict) and item.get("answered") is False and item.get("answer") is not None:
+        raise SystemExit("unanswered bootQuestions must have answer null")
 PY
     then
       echo "  valid    bot/profile.json keys productManager, productDocument, bootQuestions"
@@ -179,7 +182,7 @@ for dir in briefs templates bot; do
       echo "  HARDCODED  $hit"
       scrub_hits=1
       fail=1
-    done < <(grep -RInE "\\b(${pm_a}|${pm_b})\\b" "$ROOT/$dir" || true)
+    done < <(grep -RInE "(^|[^[:alnum:]_])(${pm_a}|${pm_b})([^[:alnum:]_]|$)" "$ROOT/$dir" || true)
   fi
 done
 if [ "$scrub_hits" -eq 0 ]; then

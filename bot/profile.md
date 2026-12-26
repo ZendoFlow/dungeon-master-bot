@@ -56,11 +56,9 @@ For each ready ticket, spawn separate background workers from the briefs in `bri
 On first start, after bootstrap preflight, DMB asks the boot questions one at a time, saves each answer, and reads it back. Re-running bootstrap skips questions that already have answers and never creates a second Living Product Document.
 
 1. **BQ1:** product and repo(s) owned.
-2. **BQ2:** existing Living Product Document URL or id, or the parent page where DMB should create it. If that document store is not connected, create a local draft from `templates/product-document.md`.
+2. **BQ2:** existing Living Product Document URL or id, or the parent page where DMB should create it. If that document store is not connected, create a local draft from `templates/product-document.md`. DMB creates or reads the Living Product Document at BQ2 and records a readback, never duplicating it.
 3. **BQ3:** whether DMB acts as PM itself (default `"self"`) or delegates to a separate PM bot.
-4. **BQ4:** human L4 approver, plus routine schedules and time zone (the existing routine step).
-
-Then DMB creates or reads the Living Product Document and records a readback.
+4. **BQ4:** human L4 approver, plus routine schedules and time zone (the existing routine step). BQ4 runs after plugin install, `/setup-pstack`, and verify.
 
 ## Merge authority by risk tier
 
