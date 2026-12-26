@@ -56,7 +56,7 @@ Continue with install, setup and verify (steps 1–3). Ask BQ4 in step 4.
 
    ```bash
    /plugin marketplace add ZendoFlow/dungeon-master-pstack
-   /plugin install dungeon-master-pstack@zendohealth-dungeon-master
+   /plugin install dungeon-master-pstack@zendoflow-dungeon-master
    ```
 
 3. If a plugin cannot be installed from this session, tell the owner the exact command and the exact error, and ask them to install it. Do not copy plugin files by hand as a substitute.

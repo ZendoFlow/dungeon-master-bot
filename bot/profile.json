@@ -77,7 +77,7 @@
     },
     {
       "name": "dungeon-master-pstack",
-      "install": "/plugin marketplace add ZendoFlow/dungeon-master-pstack && /plugin install dungeon-master-pstack@zendohealth-dungeon-master",
+      "install": "/plugin marketplace add ZendoFlow/dungeon-master-pstack && /plugin install dungeon-master-pstack@zendoflow-dungeon-master",
       "source": "https://github.com/ZendoFlow/dungeon-master-pstack"
     }
   ],

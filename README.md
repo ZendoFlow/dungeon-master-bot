@@ -81,7 +81,7 @@ After the plugin is listed, install it from the marketplace, or add this reposit
 
      ```bash
      /plugin marketplace add ZendoFlow/dungeon-master-pstack
-     /plugin install dungeon-master-pstack@zendohealth-dungeon-master
+     /plugin install dungeon-master-pstack@zendoflow-dungeon-master
      ```
 
    - after preflight, ask first-run boot questions **BQ1–BQ4** one at a time, save each answer, and read it back (re-running bootstrap skips answered questions);
