@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dungeon-master-bot",
+  "version": "0.1.0",
+  "description": "All-in-one software-team bot: Bot Doctor setup, independent SWE/ARCH/QA gates, and Ready Lock project management.",
+  "author": {
+    "name": "ZendoFlow"
+  },
+  "homepage": "https://github.com/ZendoFlow/dungeon-master-bot",
+  "repository": "https://github.com/ZendoFlow/dungeon-master-bot",
+  "license": "MIT",
+  "keywords": [
+    "dungeon-master-bot",
+    "dmb",
+    "pstack",
+    "bot-doctor",
+    "engineering-lead",
+    "code-review",
+    "project-manager",
+    "dnd"
+  ]
+}
