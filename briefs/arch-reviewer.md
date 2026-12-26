@@ -30,6 +30,7 @@ The **Product Manager** is the Dungeon Master Bot in its PM role by default, or 
 5. Risk: does the diff match the Ready Lock's risk tier? Flag hidden risk such as credentials, billing, production data or outbound messages.
 6. Tests: do the tests exercise the behavior and the risky edges, rather than only the implementation?
 7. If a product question arises during review, stop that line of judgment, route the question to the PM through DMB, and do not guess the product answer.
+8. When the change touches a user-facing form or other control that starts an asynchronous request, check it against the "Success and failure results" section of `templates/ready-lock.md`. A success path whose only feedback is outside the viewport, restores the idle control while leaving submitted fields filled, or repeats the pre-submit prompt, or a failure path that ends with no visible result or discards the user's input, is a blocking finding.
 
 ## Verdict rules
 - **PASS** only if there are no blocking findings at this exact head.
