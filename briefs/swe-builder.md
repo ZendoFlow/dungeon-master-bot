@@ -28,6 +28,7 @@ The **Product Manager** is the Dungeon Master Bot in its PM role by default, or 
 6. Run the project's tests, linters and build locally. Fix failures before pushing.
 7. Push the branch and open or update a pull request that links the ticket, the Ready Lock and the Product Document.
 8. If CI fails on your head, fix it on the same branch and push again.
+9. When the ticket adds or changes a user-facing form or other control that starts an asynchronous request, implement the success, failure, and validation behavior required by the "Success and failure results" section of `templates/ready-lock.md`: a visible in-viewport result on success, a visible in-viewport error that keeps the user's input on failure, and visible inline validation errors. Add or update tests for the success state and the failure or error state.
 
 ## Do not
 - Approve, merge, deploy, or change ticket status to done.
