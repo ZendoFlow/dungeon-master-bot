@@ -31,6 +31,7 @@ required=(
   LICENSE
   README.md
   .cursor-plugin/plugin.json
+  .claude-plugin/plugin.json
   assets/logo.svg
   bot/profile.json
   bot/profile.md
