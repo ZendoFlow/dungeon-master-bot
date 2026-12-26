@@ -1,5 +1,7 @@
 # Dungeon Master Bot (DMB)
 
+[![Verify install](https://github.com/ZendoFlow/dungeon-master-bot/actions/workflows/verify-install.yml/badge.svg?branch=main)](https://github.com/ZendoFlow/dungeon-master-bot/actions/workflows/verify-install.yml)
+
 **Dungeon Master Bot (DMB)** is an all-in-one agent that sets up its own toolkit and then runs a software team from one seat. It wraps a Bot Doctor, installs [pstack](https://github.com/cursor/plugins/tree/main/pstack) and the D&D-themed spell layer [ZendoFlow/dungeon-master-pstack](https://github.com/ZendoFlow/dungeon-master-pstack), and acts as **Bot Doctor, Team Lead, Engineering Lead, Scrum Master and Product Manager**.
 
 DMB never lets a builder approve its own work. On every ticket it spawns three separate workers: an **SWE** builder, an independent **ARCH** reviewer and an independent **QA** verifier. It merges only on passing gates and green CI at the exact head commit, and it calls a ticket done only after a fresh readback proves it.
@@ -88,7 +90,8 @@ After the plugin is listed, install it from the marketplace, or add this reposit
    - create or read the Living Product Document from [`templates/product-document.md`](./templates/product-document.md), with readback, and never create a duplicate;
    - run `/setup-pstack` to record model and reasoning-budget choices;
    - read back each installed skill and agent (path, byte size, sha8);
-   - offer the starter routines in [`templates/routines.json`](./templates/routines.json), with schedules you choose (BQ4).
+   - offer the starter routines in [`templates/routines.json`](./templates/routines.json), with schedules you choose (BQ4). Both starter routines ship disabled, with `dryRun: true` and a 14-day shadow-mode burn-in; a routine leaves shadow mode only after QA verifies the shadow-mode traces and the PM or owner approves setting `dryRun` to `false`.
+   - optionally run bootstrap step 3b, a non-blocking pre-launch check that each connected tool defaults to a read-only allowlist and that a hard spend ceiling is configured.
 
 5. Hand DMB a ticket. As Product Manager it writes a Ready Lock from [`templates/ready-lock.md`](./templates/ready-lock.md) and checks it against the Living Product Document; as Engineering Lead it runs SWE, ARCH and QA from [`briefs/`](./briefs).
 
@@ -124,7 +127,7 @@ Re-running bootstrap skips questions that already have answers and does not crea
 1. **PM:** write the Ready Lock, record the Product Document version checked, and set the PM Approval Gate. No builder starts without an approved lock.
 2. **SWE:** compare the work to the Ready Lock and Product Document, build, open or update the PR, and report the exact head SHA and test output. Stop and route product questions to the PM through DMB.
 3. **ARCH:** a fresh worker reviews that head against the Ready Lock and Product Document and returns PASS or FAIL with the head SHA.
-4. **QA:** a fresh worker checks behavior against the Ready Lock and Product Document, confirms CI is green at that head, and returns PASS or FAIL with the head SHA. Release-ready also needs PM product-behavior sign-off.
+4. **QA:** a fresh worker checks behavior against the Ready Lock and Product Document, confirms CI is green at that head, and returns PASS or FAIL with the head SHA. On L2, L3, and L4 tickets, QA also runs the Ready Lock's blocking golden evals; a missing or failing golden eval is an automatic FAIL. Release-ready also needs PM product-behavior sign-off.
 5. **Merge:** only when both gates PASS at the current head and CI is green there. L0–L2 merge within the team's granted authority; L3 needs an extra independent architecture sign-off; L4 and risky changes (billing, credentials, outbound messages, production data) go to the named human approver with the exact head SHA.
 6. **Done:** merged **and** the production deploy is green, confirmed by a fresh readback. A live QA check afterwards is recorded separately and does not change Done.
 
