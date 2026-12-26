@@ -67,11 +67,7 @@ Continue with install, setup and verify (steps 1–3). Ask BQ4 in step 4.
 - Read the written rule back and record its path, byte size and sha8.
 
 ## 3. Verify with fresh readbacks
-1. Run this repository's verifier:
-
-   ```bash
-   bash scripts/verify-install.sh
-   ```
+1. Confirm this repository's verification passed in the `verify-install` GitHub Actions workflow (`.github/workflows/verify-install.yml`), which runs the install checks inline on pull requests and pushes to `main`. This repository ships no local verifier script, so do not run, create, or download one. Record the workflow result and the commit SHA it ran on. If that result cannot be read from this session, record the check as open, with the reason, and continue with the readbacks below.
 
 2. Locate the installed plugin files for `pstack` and `dungeon-master-pstack` (the plugin cache or the plugin directory your environment uses).
 3. For each installed skill (`SKILL.md`) and agent definition, record a fresh readback: path, byte size, and sha8 (first 8 hex characters of the SHA-256).
