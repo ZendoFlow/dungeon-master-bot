@@ -70,11 +70,7 @@ After the plugin is listed, install it from the marketplace, or add this reposit
    cd dungeon-master-bot
    ```
 
-2. Check the files and manifests, and print readbacks:
-
-   ```bash
-   bash scripts/verify-install.sh
-   ```
+2. Verification runs in the `verify-install` GitHub Actions workflow ([`.github/workflows/verify-install.yml`](./.github/workflows/verify-install.yml)) on pull requests and pushes to `main`.
 
 3. Create a new bot and give it the profile in [`bot/profile.md`](./bot/profile.md) (or [`bot/profile.json`](./bot/profile.json)).
 
@@ -159,7 +155,7 @@ briefs/qa-verifier.md        independent QA verifier brief
 templates/ready-lock.md      Ready Lock template with risk tiers L0–L4
 templates/product-document.md  Living Product Document template and CRUD rules
 templates/routines.json      starter routine templates (schedules configurable)
-scripts/verify-install.sh    file, manifest, PM-name scrub and readback checks
+.github/workflows/verify-install.yml  file, manifest, PM-name scrub and readback checks
 ```
 
 ## License
