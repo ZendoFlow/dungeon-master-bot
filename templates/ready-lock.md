@@ -31,6 +31,15 @@ Observable, testable statements. Each one must be checkable by QA.
 L2, L3, and L4 tickets must include at least one blocking golden eval acceptance criterion. Each golden eval names a real de-identified edge case or fixture ID, the expected behavior, and the pass bar. A missing or failing golden eval blocks the ticket.
 - [ ] Blocking golden eval: fixture `{{FIXTURE_ID}}` (de-identified real edge case). Expected: {{EXPECTED_BEHAVIOR}}. Pass bar: {{PASS_BAR}}.
 
+## Success and failure results (user-facing forms and asynchronous actions)
+
+Required when the ticket adds or changes a user-facing form, button, or other control that starts an asynchronous request (submit, save, send, upload, or similar). Otherwise write `N/A` and say why. A successful server response is not proof of success for the user: the user must see a clear result in the current viewport.
+
+- [ ] Success result: on a successful response, show a visible result inside the current viewport. The default is to replace the form with a high-contrast confirmation region using `role="status"` and `aria-live="polite"`, with copy that states what happened and what happens next and does not repeat the pre-submit prompt. Clear the submitted fields. Bring the result into view (for example `scrollIntoView`), using non-animated scrolling when `prefers-reduced-motion: reduce` matches. A status message placed outside the viewport, a submit control that only returns to its idle label, or submitted fields left filled is a FAIL.
+- [ ] Failure result: on a non-success response, network error, or timeout, show a visible error or degraded state inside the current viewport, keep the user's input, keep any existing fallback actions visible with that state, and never end as a silent no-op.
+- [ ] Validation result: a client-side validation failure shows a visible inline error at the invalid field and, where needed, brings it into view. A blocked submit with no visible message is a FAIL.
+- [ ] Rendered proof: QA verifies the rendered success state and the rendered failure or error state on a desktop viewport and on a `390×844` mobile viewport, and confirms each result is inside the viewport with no horizontal overflow. Proof is a screenshot of each state at each viewport (four screenshots), plus the exact head SHA. An HTTP status code, a server-side write, or a unit test that does not check the rendered, visible result is not sufficient proof.
+
 ## Out of scope
 - {{what this ticket deliberately does not change}}
 
